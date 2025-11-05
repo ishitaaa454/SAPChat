@@ -1,0 +1,135 @@
+/* app/ <index class="html"></index> */
+
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Data Chat • Dashboard</title>
+
+  <!-- If your service path differs, change this to e.g. '/odata/v4/data' -->
+  <script>window.ODATA_BASE = '/data';</script>
+
+  <link rel="stylesheet" href="assets/dashboard.css">
+
+  <!-- Charts -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Heatmap (matrix) plugin -->
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-chart-matrix@3"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Data Chat</div>
+    <div class="sp"></div>
+    <a class="ghost-btn" href="#" onclick="location.reload()">Refresh</a>
+  </header>
+
+  <main class="dash">
+    <!-- KPI cards -->
+    <section class="kpis">
+      <div class="kpi blue">
+        <div class="kpi-row">
+          <div>
+            <div class="kpi-num" id="kpiProducts">—</div>
+            <div class="kpi-label">PRODUCTS</div>
+          </div>
+          <canvas id="sparkProducts" width="90" height="35"></canvas>
+        </div>
+      </div>
+      <div class="kpi cyan">
+        <div class="kpi-row">
+          <div>
+            <div class="kpi-num" id="kpiCustomers">—</div>
+            <div class="kpi-label">CUSTOMERS</div>
+          </div>
+          <canvas id="sparkCustomers" width="90" height="35"></canvas>
+        </div>
+      </div>
+      <div class="kpi peach">
+        <div class="kpi-row">
+          <div>
+            <div class="kpi-num" id="kpiOrders">—</div>
+            <div class="kpi-label">ORDERS</div>
+          </div>
+          <canvas id="sparkOrders" width="90" height="35"></canvas>
+        </div>
+      </div>
+      <div class="kpi purple">
+        <div class="kpi-row">
+          <div>
+            <div class="kpi-num" id="kpiMonths">—</div>
+            <div class="kpi-label">MONTHS IN SALES</div>
+          </div>
+          <canvas id="sparkSales" width="90" height="35"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- Big cards grid -->
+    <section class="grid">
+      <article class="card span-6">
+        <h3>Total Revenue by Month</h3>
+        <canvas id="lineMonthly" height="170"></canvas>
+      </article>
+
+      <article class="card span-6">
+        <h3>Revenue by Product</h3>
+        <canvas id="barProduct" height="170"></canvas>
+      </article>
+
+      <article class="card span-4">
+        <h3>Revenue Share by Category</h3>
+        <canvas id="doughCategory" height="220"></canvas>
+      </article>
+
+      <article class="card span-8">
+        <h3>Revenue Heatmap — Product × Month</h3>
+        <canvas id="heatProdMonth" height="160"></canvas>
+      </article>
+
+      <article class="card span-6">
+        <h3>Top Products by Revenue</h3>
+        <div class="tbl-wrap">
+          <table id="topProductsTbl">
+            <thead><tr><th>Product</th><th>Revenue</th><th>Units</th><th>Avg Price</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="card span-6">
+        <h3>Top Cities by Revenue</h3>
+        <div class="tbl-wrap">
+          <table id="topCitiesTbl">
+            <thead><tr><th>City</th><th>Revenue</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <!-- Floating Chat -->
+  <button class="fab" id="fab">Open Chat</button>
+  <section class="panel" id="panel">
+    <div class="ph">
+      <strong>Chat with Sales</strong><span class="sp"></span>
+      <button id="closeBtn" class="ghost-btn small">Close</button>
+    </div>
+    <div class="msgs" id="msgs"></div>
+    <div class="pf">
+      <input id="q" placeholder="Ask e.g. total net sales by product" />
+      <button id="askBtn">Ask</button>
+    </div>
+    <div class="hint">
+      Tip: <code>sql: SELECT Product, SUM(NetSales) AS NetSales FROM Sales GROUP BY Product</code> bypasses Gemini.
+    </div>
+  </section>
+
+  <!-- Error bubble (debug) -->
+  <div id="errBubble" class="err-bubble" style="display:none"></div>
+
+  <script src="assets/dashboard.js"></script>
+</body>
+</html>

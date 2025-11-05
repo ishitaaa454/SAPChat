@@ -1,0 +1,116 @@
+/* app/assets/dashboard.css */
+
+:root{
+  --bg:#1b2434;
+  --pane:#2a3650;
+  --pane2:#232f45;
+  --txt:#e9f0ff;
+  --muted:#a7b8d9;
+  --border:#334466;
+  --card:#1f2a40;
+  --shadow: 0 14px 40px rgba(0,0,0,.35);
+}
+
+/* Layout */
+html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);font:14px/1.45 system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+
+.topbar{
+  display:flex;align-items:center;gap:12px;
+  padding:14px 18px;border-bottom:1px solid var(--border);
+  background:linear-gradient(180deg,var(--pane),var(--pane2));
+  box-shadow: var(--shadow);
+}
+.topbar .brand{font-weight:700;letter-spacing:.4px}
+.topbar .sp{flex:1}
+.ghost-btn{border:1px solid var(--border);color:var(--muted);padding:8px 12px;border-radius:8px;text-decoration:none}
+.ghost-btn.small{padding:6px 10px;font-size:12px}
+
+.dash{padding:20px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(12,1fr)}
+
+.card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:14px;padding:14px;box-shadow:var(--shadow)
+}
+.card h3{margin:0 0 12px;font-size:14px;color:#cfe1ff;letter-spacing:.2px}
+.span-6{grid-column:span 6}
+.span-8{grid-column:span 8}
+.span-4{grid-column:span 4}
+.span-12{grid-column:span 12}
+
+.tbl-wrap{overflow:auto;max-height:300px;border:1px solid var(--border);border-radius:10px}
+table{border-collapse:collapse;width:100%}
+th,td{padding:10px 12px;border-bottom:1px solid var(--border);text-align:left}
+th{position:sticky;top:0;background:#22304e}
+
+/* KPI cards */
+.kpis{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;margin-bottom:18px}
+.kpi{grid-column:span 3;border-radius:12px;padding:14px 16px;box-shadow:var(--shadow);color:#fff}
+.kpi-row{display:flex;align-items:center;justify-content:space-between}
+.kpi .kpi-num{font-size:22px;font-weight:800}
+.kpi .kpi-label{font-size:12px;opacity:.85;letter-spacing:.6px;margin-top:2px}
+
+/* gradients */
+.kpi.blue   {background:linear-gradient(135deg,#4ea1ff,#3b82f6)}
+.kpi.cyan   {background:linear-gradient(135deg,#59f0ff,#33d1f3)}
+.kpi.peach  {background:linear-gradient(135deg,#ffa88a,#ff6f91)}
+.kpi.purple {background:linear-gradient(135deg,#9c6bff,#6b8cff)}
+
+/* Floating chat */
+.fab{
+  position:fixed;right:22px;bottom:22px;z-index:10;
+  background:linear-gradient(180deg,#60a5fa,#3b82f6);
+  color:#fff;border:none;border-radius:999px;padding:14px 18px;cursor:pointer;
+  box-shadow:var(--shadow);font-weight:700
+}
+.panel{
+  position:fixed;right:22px;bottom:80px;width:420px;max-height:72vh;
+  background:linear-gradient(180deg,var(--pane),var(--pane2));
+  border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow);
+  display:none;flex-direction:column;overflow:hidden;z-index:11;
+}
+.panel.open{display:flex}
+.ph{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--border)}
+.ph .sp{flex:1}
+.msgs{padding:12px;overflow:auto;display:flex;flex-direction:column;gap:10px}
+.msg{padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:#0d1428}
+.msg.user{background:#0c1b33}
+.sql{white-space:pre-wrap;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:12px;background:#0c1122;padding:10px;border-radius:8px;border:1px solid var(--border)}
+.rows{overflow:auto;max-height:240px;border:1px solid var(--border);border-radius:10px}
+.pf{display:flex;gap:8px;padding:12px;border-top:1px solid var(--border)}
+.pf input{flex:1;background:#0c1122;color:#e6ecff;border:1px solid var(--border);border-radius:8px;padding:10px}
+.pf button{background:#1e293b;color:#e6ecff;border:1px solid var(--border);padding:10px 12px;border-radius:10px;cursor:pointer}
+.hint{color:var(--muted);font-size:12px;margin:6px 12px 12px}
+.divider{border-top:1px solid var(--border);margin:6px 0}
+
+/* Debug bubble */
+.err-bubble{
+  position:fixed;left:20px;bottom:20px;max-width:560px;
+  background:#1b243b;color:#fff;border:1px solid var(--border);
+  border-radius:12px;padding:12px 14px;z-index:99999;font:12px/1.4 system-ui;
+  white-space:pre-wrap
+}
+
+/* === additions to make charts bigger === */
+
+/* When a chart is present, JS adds .wide to the panel */
+/* smaller defaults */
+:root{ --chat-width: 480px; --chat-max: 960px; }
+
+/* panel uses the var */
+.panel{ width: var(--chat-width); max-width: var(--chat-max); }
+
+/* when chart present, expand but not too much */
+.panel.wide{ --chat-width: min(70vw, var(--chat-max)); }  /* was ~85vw/1200px */
+
+/* Let images (charts) fill the panel width */
+.msgs img, #msgs img{
+  display:block;
+  width:100%;
+  max-width:100%;
+  height:auto;
+  border-radius:12px;
+}
+
+/* Give the message area a bit more breathing room on tall screens */
+.msgs, #msgs{ max-height:75vh; }

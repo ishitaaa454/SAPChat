@@ -1,0 +1,144 @@
+# CAP Chat
+_out
+*.db
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+connection.properties
+default-*.json
+.cdsrc-private.json
+gen/
+node_modules/
+target/
+
+# Security configurations (contains sensitive data)
+xs-security.json
+.cdsrc-private.json
+connection.properties
+default-env.json
+default-services.json
+
+# Web IDE, App Studio
+.che/
+.gen/
+
+# MTA
+*_mta_build_tmp
+*.mtar
+mta_archives/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+pip-log.txt
+pip-delete-this-directory.txt
+.tox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+cover/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Environment variables
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+.pnpm-debug.log*
+
+# Node.js
+pids
+*.pid
+*.seed
+*.pid.lock
+coverage/
+*.lcov
+.nyc_output
+.npm
+.eslintcache
+.stylelintcache
+*.tgz
+.yarn-integrity
+.cache
+.parcel-cache
+.next
+.nuxt
+dist
+tmp/
+temp/
+
+# Editors
+.vscode/settings.json
+.vscode/launch.json
+.vscode/extensions.json
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Other
+*.orig
+*.log
+
+*.iml
+*.flattened-pom.xml
+
+# IDEs
+# .vscode
+# .idea
+
+# @cap-js/cds-typer
+@cds-models
+
+# LCAP
+build/ui-deployer/
+build/dist/
+env/
+
+# BTP Deployment
+deployer/
+.cfignore
+manifest.yml
+mta.yaml
+
+# Sensitive files that should not be in version control
+*.key
+*.pem
+*.p12
+*.pfx
+*.jks
+*.keystore
+*-key.json
+service-key.json
+vcap-local.json
